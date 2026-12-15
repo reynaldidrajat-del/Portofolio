@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Enterprise application concepts</title>
+  <link rel="stylesheet" href="projects.css">
+  <script defer src="projects.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6v15m0-15c-3-3-7-3-10-1v14c3-2 7-2 10 1 3-3 7-3 10-1V5c-3-2-7-2-10 1Z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-1 8 5-3 5 3-1-8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></symbol>
+  <symbol id="i-layer" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10m-9 10v-6h4v6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<article class="screen lms" data-screen="lms" aria-label="Learning management concept">
+  <header class="appbar">
+    <div class="brand"><span class="mark"><svg><use href="#i-book"/></svg></span><span>Coursework</span></div>
+    <nav class="topnav"><span class="active">Catalog</span><span>My learning</span><span>Certificates</span></nav>
+    <div class="bar-end"><span class="demo">Demo workspace</span><span class="avatar">AL</span></div>
+  </header>
+  <div class="body lms-body">
+    <section class="lms-banner">
+      <div><p class="eyebrow">Learning catalog</p><h1>Build skills for<br>the work ahead.</h1><p>Find a course, track your progress, and earn a certificate.</p><button class="primary">Continue learning <svg><use href="#i-next"/></svg></button></div>
+      <div class="lms-orbit" aria-hidden="true"><i></i><i></i><i></i><span>01</span><span>02</span><span>03</span><b>✓</b></div>
+    </section>
+    <div class="lms-grid">
+      <section>
+        <div class="section-bar"><h2>Explore courses</h2><button class="control search"><svg><use href="#i-search"/></svg> Find a course</button></div>
+        <div class="course-pair">
+          <article class="course"><div class="course-art art-one" aria-hidden="true"><i></i><i></i><i></i></div><div class="course-info"><p class="eyebrow">Operations</p><h3>Process Mapping Essentials</h3><p>4 lessons · 45 min</p><button class="text-button">Resume course <svg><use href="#i-next"/></svg></button></div></article>
+          <article class="course"><div class="course-art art-two" aria-hidden="true"><i></i><i></i><i></i></div><div class="course-info"><p class="eyebrow">Data skills</p><h3>Reading Operational Data</h3><p>5 lessons · 1 hr</p><button class="text-button">View course <svg><use href="#i-next"/></svg></button></div></article>
+        </div>
+      </section>
+      <aside class="learning-rail">
+        <h2>My learning</h2><div class="status-card"><span class="mini-icon"><svg><use href="#i-book"/></svg></span><div><b>Process Mapping Essentials</b><p>2 of 4 lessons complete</p></div><div class="progress"><span></span></div></div>
+        <div class="status-card certificate"><span class="mini-icon"><svg><use href="#i-award"/></svg></span><div><b>Operations Onboarding</b><p>Certificate available</p></div><svg><use href="#i-external"/></svg></div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<article class="screen ekpi" data-screen="ekpi" aria-label="Performance review concept">
+  <header class="appbar">
+    <div class="brand"><span class="mark"><svg><use href="#i-grid"/></svg></span><span>People<span class="brand-lite">Ops</span></span></div>
+    <div class="bar-end"><span class="demo">Demo workspace</span><span class="avatar">JP</span></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <p class="eyebrow">People operations</p>
+      <nav class="sidenav"><span><svg><use href="#i-grid"/></svg>Overview</span><span><svg><use href="#i-user"/></svg>Directory</span><span class="active"><svg><use href="#i-list"/></svg>Performance</span><span><svg><use href="#i-doc"/></svg>Reports</span></nav>
+      <div class="sidebar-foot">FY 2025 <span>Performance cycle</span></div>
+    </aside>
+    <main class="main">
+      <p class="breadcrumb">Performance <span>›</span> Q3 reviews <span>›</span> Review detail</p>
+      <div class="main-heading"><div><p class="eyebrow">Performance review</p><h1>Q3 review · Avery Morgan</h1><p>Operations analyst &nbsp;·&nbsp; Jul–Sep 2025</p></div><button class="primary">Submit review <svg><use href="#i-next"/></svg></button></div>
+      <div class="tabbar"><span class="active">KPI targets</span><span>Manager notes</span><span>Review history</span></div>
+      <div class="review-grid">
+        <section class="panel">
+          <div class="panel-title"><h2>Key performance targets</h2><span class="chip warning">Under review</span></div>
+          <table><thead><tr><th>Target</th><th>Goal</th><th>Actual</th><th>Status</th></tr></thead><tbody>
+            <tr><td><b>Requests resolved on time</b><small>Service delivery</small></td><td>90%</td><td>94%</td><td><span class="chip success">Met</span></td></tr>
+            <tr><td><b>Process maps validated</b><small>Documentation</small></td><td>8</td><td>6</td><td><span class="chip warning">In review</span></td></tr>
+            <tr><td><b>Reports delivered on schedule</b><small>Reporting</small></td><td>12</td><td>12</td><td><span class="chip success">Met</span></td></tr>
+            <tr><td><b>Open data quality issues</b><small>Data quality</small></td><td>≤ 5</td><td>4</td><td><span class="chip success">Met</span></td></tr>
+          </tbody></table>
+          <div class="panel-foot">4 targets &nbsp;·&nbsp; Last updated Sep 26</div>
+        </section>
+        <aside class="panel review-rail">
+          <h2>Quarter trend</h2><p>On-time requests</p><div class="metric-large">94<span>%</span></div>
+          <svg class="line-chart" viewBox="0 0 210 98" role="img" aria-label="On-time requests rise across July, August and September">
+            <path d="M9 12h193M9 42h193M9 72h193" stroke="#dedff2" fill="none"/>
+            <path d="M12 72 100 50 192 18V86H12Z" fill="#e5e4ff"/>
+            <path d="M12 72 100 50 192 18" fill="none" stroke="#5547c9" stroke-width="3"/>
+            <g fill="#fff" stroke="#5547c9" stroke-width="3"><circle cx="12" cy="72" r="4"/><circle cx="100" cy="50" r="4"/><circle cx="192" cy="18" r="4"/></g>
+          </svg>
+          <div class="chart-dates"><span>Jul</span><span>Aug</span><span>Sep</span></div>
+          <div class="review-note"><svg><use href="#i-check"/></svg><span>Performance data synced from HRIS.</span></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</article>
+
+<article class="screen caddie" data-screen="caddie" aria-label="Caddie attendance and workforce concept">
+  <header class="appbar">
+    <div class="brand"><span class="mark"><svg><use href="#i-cal"/></svg></span><span>Field<span class="brand-lite">Roster</span></span></div>
+    <nav class="topnav"><span class="active">Schedule</span><span>Attendance</span><span>People</span></nav>
+    <div class="bar-end"><span class="demo">Demo workspace</span><span class="avatar">DS</span></div>
+  </header>
+  <main class="body field-body">
+    <div class="main-heading"><div><p class="eyebrow">Dispatch console</p><h1>Weekly field roster</h1><p>North course &nbsp;·&nbsp; Caddie assignments and presence</p></div><button class="primary">Add assignment <span>＋</span></button></div>
+    <div class="field-grid">
+      <section class="panel roster">
+        <div class="panel-title"><h2><svg><use href="#i-cal"/></svg> Oct 6–12, 2025</h2><div class="split-control"><button aria-label="Previous week">‹</button><button>Today</button><button aria-label="Next week">›</button></div></div>
+        <table class="calendar"><thead><tr><th>Team</th><th>Mon <b>06</b></th><th>Tue <b>07</b></th><th>Wed <b>08</b></th><th>Thu <b>09</b></th><th>Fri <b>10</b></th><th>Sat <b>11</b></th><th>Sun <b>12</b></th></tr></thead><tbody>
+          <tr><th><b>Team A</b><small>Morning</small></th><td><span class="shift">06:00<br>4 assigned</span></td><td><span class="shift">06:00<br>4 assigned</span></td><td><span class="shift">06:00<br>4 assigned</span></td><td><span class="shift">06:00<br>4 assigned</span></td><td><span class="shift">06:00<br>4 assigned</span></td><td><span class="shift">06:00<br>5 assigned</span></td><td><span class="shift">06:00<br>5 assigned</span></td></tr>
+          <tr><th><b>Team B</b><small>Midday</small></th><td><span class="shift late">11:00<br>3 assigned</span></td><td><span class="shift late">11:00<br>3 assigned</span></td><td><span class="shift late">11:00<br>3 assigned</span></td><td><span class="shift gap">11:00<br>1 open</span></td><td><span class="shift late">11:00<br>3 assigned</span></td><td><span class="shift late">11:00<br>4 assigned</span></td><td><span class="shift late">11:00<br>4 assigned</span></td></tr>
+          <tr><th><b>Team C</b><small>Afternoon</small></th><td><span class="shift dusk">14:00<br>3 assigned</span></td><td><span class="shift dusk">14:00<br>3 assigned</span></td><td><span class="shift dusk">14:00<br>3 assigned</span></td><td><span class="shift dusk">14:00<br>4 assigned</span></td><td><span class="shift dusk">14:00<br>4 assigned</span></td><td><span class="shift dusk">14:00<br>4 assigned</span></td><td><span class="shift dusk">14:00<br>4 assigned</span></td></tr>
+          <tr><th><b>Relief</b><small>On call</small></th><td>—</td><td>—</td><td><span class="shift light">On call</span></td><td>—</td><td><span class="shift light">On call</span></td><td><span class="shift light">On call</span></td><td><span class="shift light">On call</span></td></tr>
+        </tbody></table>
+        <div class="roster-legend"><span><i></i>Morning</span><span><i></i>Midday</span><span><i></i>Afternoon</span><span><i></i>Coverage gap</span></div>
+      </section>
+      <aside class="field-rail">
+        <section class="panel coverage"><h2>Shift coverage</h2><div class="metric-large">10<span> / 11</span></div><p>Assignments for Thu, Oct 9</p><div class="progress"><span></span></div><p class="gap-note">1 open slot · Team B, 11:00</p></section>
+        <section class="panel checkins"><h2>GPS check-ins</h2><p>Latest activity · Thu, Oct 9</p><div><span class="mini-icon"><svg><use href="#i-pin"/></svg></span><span><b>Caddie 014</b><small>North gate · 05:47</small></span><span class="chip success">Verified</span></div><div><span class="mini-icon"><svg><use href="#i-pin"/></svg></span><span><b>Caddie 008</b><small>North gate · 05:54</small></span><span class="chip success">Verified</span></div><div><span class="mini-icon"><svg><use href="#i-pin"/></svg></span><span><b>Caddie 023</b><small>North gate · 05:58</small></span><span class="chip success">Verified</span></div></section>
+      </aside>
+    </div>
+  </main>
+</article>
+
+<article class="screen land" data-screen="land" aria-label="Land and asset registry concept">
+  <header class="appbar">
+    <div class="brand"><span class="mark"><svg><use href="#i-layer"/></svg></span><span>Parcel<span class="brand-lite">Register</span></span></div>
+    <nav class="topnav"><span class="active">Land registry</span><span>Documents</span><span>Asset history</span></nav>
+    <div class="bar-end"><span class="demo">Demo workspace</span><span class="avatar">LT</span></div>
+  </header>
+  <main class="body land-body">
+    <div class="main-heading"><div><p class="eyebrow">Land & assets</p><h1>Parcel registry</h1><p>Search land records, associated permits, and registry status.</p></div><button class="primary">Register parcel <span>＋</span></button></div>
+    <div class="land-grid">
+      <section class="panel parcel-table">
+        <div class="panel-title"><h2>Registered parcels</h2><span class="chip">5 results</span></div>
+        <div class="filters"><label class="control search"><svg><use href="#i-search"/></svg><input placeholder="Find parcel ID or document" aria-label="Find parcel ID or document"></label><button class="control">All statuses <svg><use href="#i-down"/></svg></button></div>
+        <table><thead><tr><th>Parcel / location</th><th>Primary document</th><th>Status</th></tr></thead><tbody>
+          <tr class="selected"><td><b>PRC-0428</b><small>Block C · North area</small></td><td>Certificate · LC-1248</td><td><span class="chip success">Verified</span></td></tr>
+          <tr><td><b>PRC-0429</b><small>Block C · North area</small></td><td>Permit · PT-1072</td><td><span class="chip warning">In review</span></td></tr>
+          <tr><td><b>PRC-0430</b><small>Block D · East area</small></td><td>Certificate · LC-1250</td><td><span class="chip success">Verified</span></td></tr>
+          <tr><td><b>PRC-0431</b><small>Block D · East area</small></td><td>Survey · SV-091</td><td><span class="chip">Draft</span></td></tr>
+          <tr><td><b>PRC-0432</b><small>Block D · East area</small></td><td>Permit · PT-1075</td><td><span class="chip success">Verified</span></td></tr>
+        </tbody></table>
+      </section>
+      <aside class="panel map-panel">
+        <div class="panel-title"><div><p class="eyebrow">Selected parcel</p><h2>PRC-0428 <span>·</span> Block C</h2></div><span class="mini-icon"><svg><use href="#i-pin"/></svg></span></div>
+        <svg class="map" viewBox="0 0 372 270" role="img" aria-label="Schematic fragment of the sample parcel map with parcel 0428 highlighted">
+          <rect width="372" height="270" fill="#edf0dc"/>
+          <path d="M-2 48c91 9 137 80 228 64 55-10 102-3 149 36M5 205C88 148 219 144 290 36M-3 240c91-44 220-26 376-64" stroke="#fffaf0" stroke-width="15" fill="none"/>
+          <path d="m67 0 29 67 40 70 13 133m77-270 2 84 36 91 29 95" stroke="#f8f6e8" stroke-width="9" fill="none"/>
+          <g fill="#d6e3c5" stroke="#a7bc99" stroke-width="1.2"><path d="m13 73 73 22 30 51-59 22-42-39Z"/><path d="m101 95 53 34-20 49-41 7 28-37Z"/><path d="m158 37 64 6-2 60-58 16-25-20Z"/><path d="m184 187 66-19 20 49-78 18Z"/><path d="m271 133 41-13 41 25 2 33-65 21Z"/><path d="m246 44 66-23 21 56-69 25Z"/><path d="m286 221 65-27 21 12v64h-57Z"/></g>
+          <path d="m160 127 60-16 28 51-67 18-34-11Z" fill="#71a681" stroke="#285f47" stroke-width="3"/>
+          <circle cx="198" cy="147" r="5" fill="#214d38" stroke="#fff" stroke-width="2"/>
+          <g transform="translate(276 30)"><rect width="78" height="29" rx="5" fill="#fff" opacity=".96"/><text x="39" y="18" text-anchor="middle" font-family="system-ui" font-size="11" fill="#214d38" font-weight="700">BLOCK C</text></g>
+          <g transform="translate(138 194)"><rect width="90" height="27" rx="5" fill="#214d38"/><text x="45" y="17" text-anchor="middle" font-family="system-ui" font-size="11" fill="#fff" font-weight="700">PRC-0428</text></g>
+        </svg>
+        <div class="map-foot"><span><b>Linked documents</b><small>Certificate · location plan</small></span><button class="control">Open record <svg><use href="#i-next"/></svg></button></div>
+      </aside>
+    </div>
+  </main>
+</article>
+
+<article class="screen property" data-screen="property" aria-label="Property work order concept">
+  <header class="appbar">
+    <div class="brand"><span class="mark"><svg><use href="#i-home"/></svg></span><span>Tenant<span class="brand-lite">Desk</span></span></div>
+    <div class="bar-end"><span class="demo">Demo workspace</span><span class="avatar">OC</span></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <p class="eyebrow">Property operations</p>
+      <nav class="sidenav"><span><svg><use href="#i-grid"/></svg>Overview</span><span><svg><use href="#i-user"/></svg>Tenants</span><span class="active"><svg><use href="#i-list"/></svg>Work orders</span><span><svg><use href="#i-doc"/></svg>Reporting</span></nav>
+      <div class="sidebar-foot">Cedar House <span>Demo location</span></div>
+    </aside>
+    <main class="main">
+      <div class="main-heading"><div><p class="eyebrow">Facilities desk</p><h1>Work orders</h1><p>Track tenant requests through resolution.</p></div><button class="primary">New work order <span>＋</span></button></div>
+      <div class="tabbar"><span class="active">Open <b>4</b></span><span>Assigned</span><span>Completed</span></div>
+      <div class="ticket-grid">
+        <section class="panel tickets">
+          <div class="panel-title"><h2>Open queue</h2><button class="control">Priority <svg><use href="#i-down"/></svg></button></div>
+          <div class="ticket selected"><span class="ticket-dot"></span><div><b>Lobby access reader offline</b><small>WO-0205 · Building A</small></div><span class="chip urgent">Urgent</span></div>
+          <div class="ticket"><span class="ticket-dot"></span><div><b>Air conditioning service</b><small>WO-0206 · Unit 04-12</small></div><span class="chip warning">Normal</span></div>
+          <div class="ticket"><span class="ticket-dot"></span><div><b>Replace parking signage</b><small>WO-0208 · Lot B1</small></div><span class="chip">Low</span></div>
+          <div class="ticket"><span class="ticket-dot"></span><div><b>Water pressure inspection</b><small>WO-0211 · Unit 06-07</small></div><span class="chip warning">Normal</span></div>
+        </section>
+        <aside class="panel ticket-detail">
+          <p class="eyebrow">WO-0205 <span class="chip urgent">Urgent</span></p><h2>Lobby access<br>reader offline</h2><p>Entry reader is unresponsive. The reception desk is issuing temporary badges while repairs are in progress.</p>
+          <dl><div><dt>Location</dt><dd>Building A · Main lobby</dd></div><div><dt>Requested by</dt><dd>Cedar House reception</dd></div><div><dt>Assigned to</dt><dd>Facilities team</dd></div></dl>
+          <div class="ticket-actions"><span class="chip progress-state">In progress</span><button class="primary">Update status</button></div>
+        </aside>
+      </div>
+      <section class="panel ticket-activity">
+        <h2>Ticket activity</h2>
+        <div><span class="mini-icon"><svg><use href="#i-user"/></svg></span><span><b>Assigned to Facilities</b><small>Updated today · 09:22</small></span></div>
+        <div><span class="mini-icon"><svg><use href="#i-doc"/></svg></span><span><b>Report received from reception</b><small>Logged today · 08:53</small></span></div>
+      </section>
+    </main>
+  </div>
+</article>
+
+<article class="screen eproc" data-screen="eproc" aria-label="Procurement comparison concept">
+  <header class="appbar">
+    <div class="brand"><span class="mark"><svg><use href="#i-doc"/></svg></span><span>Sourcing<span class="brand-lite">Desk</span></span></div>
+    <nav class="topnav"><span class="active">Sourcing</span><span>Vendors</span><span>Approvals</span></nav>
+    <div class="bar-end"><span class="demo">Demo workspace</span><span class="avatar">PB</span></div>
+  </header>
+  <main class="body procurement-body">
+    <p class="breadcrumb">Sourcing <span>›</span> RFQ-025 <span>›</span> Bid comparison</p>
+    <div class="main-heading"><div><div class="sourcing-label"><p class="eyebrow">Request for quotation</p><span class="chip success">Evaluation</span></div><h1>Maintenance supplies</h1><p>RFQ-025 &nbsp;·&nbsp; Facilities category &nbsp;·&nbsp; 3 bids received</p></div><button class="primary">Send for approval <svg><use href="#i-next"/></svg></button></div>
+    <div class="procurement-grid">
+      <section class="panel bid-panel">
+        <div class="panel-title"><h2>Compare vendor bids</h2><span class="chip">USD</span></div>
+        <table class="bid-table">
+          <thead><tr><th>Evaluation criteria</th><th>Vendor A</th><th class="preferred">Vendor B <span>Recommended</span></th><th>Vendor C</th></tr></thead>
+          <tbody>
+            <tr><th>Quoted total</th><td><b>$9,480</b></td><td class="preferred"><b>$8,950</b></td><td><b>$9,120</b></td></tr>
+            <tr><th>Delivery lead time</th><td>12 days</td><td class="preferred">8 days</td><td>14 days</td></tr>
+            <tr><th>Specification fit</th><td>Meets</td><td class="preferred">Meets</td><td>Partial</td></tr>
+            <tr><th>Warranty</th><td>12 months</td><td class="preferred">12 months</td><td>6 months</td></tr>
+            <tr><th>Bid documents</th><td><button class="text-button">View PDF</button></td><td class="preferred"><button class="text-button">View PDF</button></td><td><button class="text-button">View PDF</button></td></tr>
+          </tbody>
+        </table>
+        <div class="panel-foot">Recommended based on cost and delivery · Buyer's evaluation note</div>
+      </section>
+      <aside class="panel audit">
+        <h2>Approval trail</h2><p>Actions and decisions are recorded with the RFQ.</p>
+        <ol>
+          <li><span class="mini-icon"><svg><use href="#i-check"/></svg></span><div><b>Request created</b><small>Buyer · Oct 2, 09:10</small></div></li>
+          <li><span class="mini-icon"><svg><use href="#i-check"/></svg></span><div><b>Bidding closed</b><small>System · Oct 8, 16:00</small></div></li>
+          <li><span class="mini-icon"><svg><use href="#i-check"/></svg></span><div><b>Evaluation recorded</b><small>Buyer · Oct 9, 11:35</small></div></li>
+          <li><span class="mini-icon pending"><svg><use href="#i-clock"/></svg></span><div><b>Manager approval</b><small>Awaiting submission</small></div></li>
+        </ol>
+      </aside>
+    </div>
+  </main>
+</article>
+</body>
+</html>

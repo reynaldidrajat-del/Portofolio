@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { profile } from "@/lib/data";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -24,6 +25,7 @@ const starterQuestions = [
 export default function ChatWidget() {
   const { locale } = useLanguage();
   const id = locale === "id";
+  const reduceMotion = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,11 +39,18 @@ export default function ChatWidget() {
   const [leadFallbackUrl, setLeadFallbackUrl] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const historyRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
   const clientId = useRef("");
 
   useEffect(() => {
-    historyRef.current?.scrollTo({ top: historyRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, loading, chatError, open]);
+    if (open) closeRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    const history = historyRef.current;
+    history?.scrollTo({ top: history.scrollHeight, behavior: reduceMotion ? "instant" : "smooth" });
+  }, [messages, loading, chatError, open, reduceMotion]);
 
   useEffect(() => {
     const sessionId = window.crypto.randomUUID();
@@ -54,6 +63,17 @@ export default function ChatWidget() {
       // Chat still works for this page when browser storage is unavailable.
     }
   }, []);
+
+  function closeChat() {
+    setOpen(false);
+    launcherRef.current?.focus({ preventScroll: true });
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Escape" || !open) return;
+    event.stopPropagation();
+    closeChat();
+  }
 
   async function sendMessage(text: string, retry = false) {
     const content = text.trim();
@@ -127,18 +147,17 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="chat-widget">
+    <div className="chat-widget" onKeyDown={onKeyDown}>
       {open && (
-        <section className="chat-panel" aria-label={id ? "Chat dengan Reynaldi" : "Chat with Reynaldi"}>
+        <section className="chat-panel" id="portfolio-assistant" role="dialog" aria-labelledby="portfolio-assistant-title">
           <header className="chat-header">
             <div className="chat-avatar" aria-hidden="true">R</div>
             <div className="chat-heading">
-              <strong>{id ? "Asisten virtual Reynaldi" : "Reynaldi’s virtual assistant"}</strong>
-              <span><i />{id ? "Siap membantu" : "Here to help"}</span>
+              <strong id="portfolio-assistant-title">{id ? "Asisten virtual Reynaldi" : "Reynaldi’s virtual assistant"}</strong>
             </div>
-            <button className="chat-close" type="button" onClick={() => setOpen(false)} aria-label={id ? "Tutup chat" : "Close chat"}>×</button>
+            <button ref={closeRef} className="chat-close" type="button" onClick={closeChat} aria-label={id ? "Tutup chat" : "Close chat"}>×</button>
           </header>
-          <div className="chat-history" ref={historyRef} aria-live="polite" aria-relevant="additions text">
+          <div className="chat-history" ref={historyRef} role="log" aria-label={id ? "Percakapan" : "Conversation"}>
             <div className="chat-bubble assistant-bubble">
               {id
                 ? "Halo! Saya asisten virtual Reynaldi. Saya bisa membantu menjawab pertanyaan tentang proyek, keahlian, dan pengalamannya."
@@ -176,13 +195,13 @@ export default function ChatWidget() {
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Zm3 8h13" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </form>
-          <button className="chat-lead-toggle" type="button" onClick={() => setLeadOpen((value) => !value)}>
+          <button className="chat-lead-toggle" type="button" aria-expanded={leadOpen} aria-controls={leadOpen ? "chat-whatsapp" : undefined} onClick={() => setLeadOpen((value) => !value)}>
             {leadOpen
               ? (id ? "Tutup formulir WhatsApp" : "Close WhatsApp form")
               : (id ? "Minta dihubungi via WhatsApp" : "Request a WhatsApp follow-up")}
           </button>
           {leadOpen && (
-            <form className="chat-lead-form" onSubmit={sendLead}>
+            <form className="chat-lead-form" id="chat-whatsapp" onSubmit={sendLead}>
               <label className="sr-only" htmlFor="lead-whatsapp-number">{id ? "Nomor WhatsApp" : "WhatsApp number"}</label>
               <input
                 id="lead-whatsapp-number"
@@ -210,7 +229,7 @@ export default function ChatWidget() {
           <p className="chat-caption">{id ? "Asisten portofolio · Jangan kirim info sensitif" : "Portfolio assistant · Don’t share sensitive info"}</p>
         </section>
       )}
-      <button className="chat-launcher" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? (id ? "Tutup chat" : "Close chat") : (id ? "Buka chat" : "Open chat")}>
+      <button ref={launcherRef} className="chat-launcher" type="button" onClick={open ? closeChat : () => setOpen(true)} aria-expanded={open} aria-controls={open ? "portfolio-assistant" : undefined} aria-label={open ? (id ? "Tutup chat" : "Close chat") : (id ? "Buka chat" : "Open chat")}>
         {open ? <span aria-hidden="true">×</span> : <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8.2 8.2 0 0 1-3.5-.8L4 20l1.3-4A7.4 7.4 0 0 1 5 12a7.5 7.5 0 1 1 15-.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>}
       </button>
     </div>

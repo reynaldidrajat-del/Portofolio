@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import MotionProvider from "@/components/MotionProvider";
 import ChatWidget from "@/components/ChatWidget";
+import SkipLink from "@/components/SkipLink";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -34,11 +35,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafafa",
+  themeColor: "#f7f6f0",
   width: "device-width",
   initialScale: 1,
-  // mobile-native: let the page paint under the notch so env(safe-area-inset-*)
-  // values are real (used by .safe-x on the fixed header)
   viewportFit: "cover",
 };
 
@@ -49,14 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <a
-          href="#main"
-          className="sr-only rounded-full bg-zinc-900 px-5 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:outline-2 focus:outline-offset-2 focus:outline-white"
-        >
-          Skip to content
-        </a>
         <MotionProvider>
           <LanguageProvider>
+            <SkipLink />
             {children}
             <ChatWidget />
           </LanguageProvider>

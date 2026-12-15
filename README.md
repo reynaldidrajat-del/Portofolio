@@ -6,11 +6,10 @@ Built with **Next.js 16** (App Router), TypeScript, and Tailwind CSS v4.
 
 ## Features
 
-- 🎨 **Editorial design** — Fraunces (serif display) + Inter (body), light theme with colorful per-project accents
-- 📸 **Image sliders everywhere** — hero slider + per-project carousels (scroll-snap, swipe, keyboard, dots, autoplay with pause on hover/focus)
-- 🌐 **Bilingual EN/ID** — full content toggle, persisted in localStorage
-- ⚡ **Scroll-reveal animations** — IntersectionObserver-based, respects `prefers-reduced-motion`
-- ♿ **Accessible** — semantic HTML, keyboard navigable, no horizontal overflow
+- Editorial design using Fraunces and Inter, with a warm paper palette and cobalt accents
+- Product interface concepts and a six-project index with expandable project details
+- English and Indonesian content with a persistent language preference
+- Keyboard navigation and motion that respects `prefers-reduced-motion`
 
 ## Getting Started
 
@@ -39,16 +38,11 @@ On its first use, the server creates the `portfolio_ai.knowledge_entries` schema
 
 All text content lives in [`src/lib/data.ts`](src/lib/data.ts) — profile, projects, experience, and section intros, each with EN/ID pairs.
 
-### Replacing placeholder images
-
-Sliders currently use placeholder photos from picsum.photos. To use your real system screenshots:
-
-1. Put your images in `public/screenshots/`
-2. In `src/lib/data.ts`, change each project's `images` entries, e.g.:
-
-```ts
-images: ["/screenshots/lms-1.png", "/screenshots/lms-2.png"]
-```
+The portfolio serves screenshots of product interface concepts from
+`public/portfolio-ui/`. The editable HTML and CSS live in
+`design/portfolio-ui/`. Open the design files in a browser and add
+`?screen=lms` (or another entry's identifier) to isolate one view.
+The project screens use sample data to show the workflows described on the portfolio.
 
 ### Replacing the CV
 

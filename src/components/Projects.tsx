@@ -1,89 +1,99 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useLanguage, useT } from "@/lib/i18n";
-import { projects, ui } from "@/lib/data";
-import { springSoft } from "@/lib/motion";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
-import Reveal from "./Reveal";
-import Slider from "./Slider";
+import { useT } from "@/lib/i18n";
+import { projects, ui, type Project } from "@/lib/data";
+import Icon from "./Icon";
+import PortfolioImage, { type PortfolioImageName } from "./PortfolioImage";
+import styles from "./Portfolio.module.css";
+
+const preview = {
+  lms: {
+    category: { en: "Enterprise learning", id: "Pembelajaran enterprise" },
+    labels: { en: ["Course catalog", "Progress", "Certification"], id: ["Katalog kursus", "Progres", "Sertifikasi"] },
+  },
+  ekpi: {
+    category: { en: "Performance & HR", id: "Kinerja & SDM" },
+    labels: { en: ["Targets", "Reviews", "Reporting"], id: ["Target", "Evaluasi", "Pelaporan"] },
+  },
+  caddie: {
+    category: { en: "Field operations", id: "Operasional lapangan" },
+    labels: { en: ["Shift schedules", "GPS check-in", "Coverage"], id: ["Jadwal shift", "Check-in GPS", "Cakupan"] },
+  },
+} as const;
+
+function ProjectTags({ tags }: { tags: string[] }) {
+  return (
+    <ul className={styles.tags}>
+      {tags.map((tag) => <li key={tag}>{tag}</li>)}
+    </ul>
+  );
+}
+
+function FeaturedProject({ project, type, lead = false }: { project: Project; type: keyof typeof preview; lead?: boolean }) {
+  const t = useT();
+
+  return (
+    <article id={project.slug} className={lead ? styles.projectLead : styles.projectSupport} aria-labelledby={project.slug + "-title"}>
+      <PortfolioImage name={type} />
+      <div className={styles.projectCopy}>
+        <p className={styles.kicker}>{t(preview[type].category)}</p>
+        <h3 id={project.slug + "-title"}>{project.title}</h3>
+        <p className={styles.projectTagline}>{t(project.tagline)}</p>
+        <p>{t(project.description)}</p>
+        <p className={styles.projectWorkflow}>{t<readonly string[]>(preview[type].labels).join(" · ")}</p>
+        <ProjectTags tags={project.tags} />
+      </div>
+    </article>
+  );
+}
+
+const [learning, performance, workforce, ...archive] = projects;
+const archiveImages = new Map<string, PortfolioImageName>([
+  ["land", "land"],
+  ["property", "property"],
+  ["eproc", "eproc"],
+]);
 
 export default function Projects() {
   const t = useT();
-  const { locale } = useLanguage();
-  const reduce = usePrefersReducedMotion();
 
   return (
-    <section id="work" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <p className="eyebrow">{t({ en: "Portfolio", id: "Portofolio" })}</p>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-serif-d text-4xl font-semibold tracking-tight text-balance text-zinc-900 sm:text-5xl">
-              {t(ui.workLabel)}
-              <span className="text-blue-600">.</span>
-            </h2>
-            <p className="hidden text-sm font-medium text-zinc-500 sm:block">
-              {t(ui.workNote)}
-            </p>
+    <section id="work" className={styles.work} tabIndex={-1} aria-labelledby="work-title">
+      <div className={styles.wrapper}>
+        <div className={styles.sectionHeader}>
+          <h2 id="work-title" className={styles.sectionTitle}>{t(ui.workLabel)}<em>.</em></h2>
+          <p>{t({ en: "Six enterprise systems across learning, HR, field operations, property, and procurement.", id: "Enam sistem enterprise untuk pembelajaran, SDM, operasional lapangan, properti, dan pengadaan." })}</p>
+        </div>
+
+        <FeaturedProject project={learning} type="lms" lead />
+        <div className={styles.projectPair}>
+          <FeaturedProject project={performance} type="ekpi" />
+          <FeaturedProject project={workforce} type="caddie" />
+        </div>
+
+        <div className={styles.archive}>
+          <h3>{t({ en: "More systems", id: "Sistem lainnya" })}</h3>
+          <div className={styles.archiveGrid}>
+            {archive.map((project) => {
+              const image = archiveImages.get(project.slug);
+              return (
+                <article key={project.slug} className={styles.archiveCard} aria-labelledby={project.slug + "-title"}>
+                  {image && <PortfolioImage name={image} />}
+                  <details className={styles.projectDisclosure}>
+                    <summary>
+                      <span id={project.slug + "-title"}>{project.title}</span>
+                      <span className={styles.archiveTagline}>{t(project.tagline)}</span>
+                      <span className={styles.disclosureIcon} aria-hidden="true"><Icon name="chevron-down" /></span>
+                    </summary>
+                    <div id={project.slug} className={styles.archiveBody}>
+                      <p>{t(project.description)}</p>
+                      <ProjectTags tags={project.tags} />
+                    </div>
+                  </details>
+                </article>
+              );
+            })}
           </div>
-          <p className="section-intro">{t(ui.workIntro)}</p>
-        </Reveal>
-
-        <div className="mt-14 space-y-16 sm:space-y-20">
-          {projects.map((p, i) => (
-            <Reveal key={p.slug} delay={60}>
-              <article className="group grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
-                {/* Text column — minimal */}
-                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-semibold tracking-widest text-zinc-500 tabular-nums uppercase">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="h-px w-8 transition-all duration-300 group-hover:w-12"
-                      style={{ background: p.accent }}
-                    />
-                  </div>
-                  <h3 className="font-serif-d mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance text-zinc-900 sm:text-4xl">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-base font-medium text-zinc-500">
-                    {p.tagline[locale]}
-                  </p>
-                  <p className="mt-3 text-base leading-relaxed text-zinc-600">
-                    {p.description[locale]}
-                  </p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {p.tags.map((tag) => (
-                      <li key={tag} className="chip">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Slider column — mounted like a print, lifts on hover */}
-                <motion.div
-                  className={i % 2 === 1 ? "lg:order-1" : ""}
-                  whileHover={reduce ? undefined : { y: -6 }}
-                  transition={springSoft}
-                >
-                  <div className="rounded-[1.5rem] border border-zinc-200 bg-white p-2 shadow-sm transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-zinc-900/5">
-                    <Slider
-                      images={p.images}
-                      alt={p.title}
-                      accent={p.accent}
-                      aspect="aspect-[16/10]"
-                      rounded="rounded-[1rem]"
-                      autoplay={false}
-                    />
-                  </div>
-                </motion.div>
-              </article>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>

@@ -159,7 +159,7 @@ export default function KnowledgeAdminPage() {
   }
 
   return (
-    <main className="knowledge-admin">
+    <main id="main" tabIndex={-1} className="knowledge-admin">
       <header className="knowledge-admin-header">
         <div>
           <p className="knowledge-admin-eyebrow">PORTFOLIO AI · LOCAL ADMIN</p>
