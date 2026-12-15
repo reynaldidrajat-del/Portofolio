@@ -1,14 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
+import { EASE } from "@/lib/motion";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
- * Scroll-reveal wrapper, now framer-motion powered:
- * - spring on exit of viewport bottom (subtle overshoot, feels alive)
- * - stagger via delay prop (kept for existing call sites)
- * - once: true — reveals only the first time, no re-triggering on scroll-up
- * - useReducedMotion: renders final state immediately, no animation
+ * Scroll-reveal wrapper.
+ * - reveals once, slightly before the element is fully in view
+ * - honours prefers-reduced-motion by rendering the final state immediately
+ * - `delay` is kept in milliseconds for readability at call sites
  */
 export default function Reveal({
   children,
@@ -19,21 +20,20 @@ export default function Reveal({
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: "div" | "section" | "li" | "article" | "span";
+  as?: "div" | "section" | "li" | "article" | "span" | "ol" | "ul";
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const MotionTag = motion[as] as typeof motion.div;
 
   const variants: Variants = {
-    hidden: { opacity: 0, y: 16, scale: 0.98 },
+    hidden: { opacity: 0, y: 18 },
     show: {
       opacity: 1,
       y: 0,
-      scale: 1,
       transition: {
-        duration: 0.5,
+        duration: 0.55,
         delay: reduce ? 0 : delay / 1000,
-        ease: [0.21, 0.65, 0.35, 1],
+        ease: EASE,
       },
     },
   };
@@ -44,7 +44,8 @@ export default function Reveal({
       variants={variants}
       initial={reduce ? false : "hidden"}
       whileInView={reduce ? undefined : "show"}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      animate={reduce ? "show" : undefined}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
     >
       {children}
     </MotionTag>

@@ -1,10 +1,5 @@
 export type Locale = "en" | "id";
 
-/** Placeholder images — replace with your real system screenshots.
- *  Put files in portfolio/public/screenshots/ and change src to "/screenshots/xxx.png" */
-const P = (seed: string, w = 1200, h = 800) =>
-  `https://picsum.photos/seed/${seed}/${w}/${h}`;
-
 /** Curated Unsplash photos (verified live) — thematically matched per project.
  *  Replace with real system screenshots in /public/screenshots when ready. */
 const U = (id: string, w = 1200) =>
@@ -226,4 +221,9 @@ export const ui = {
   prev: { en: "Previous image", id: "Gambar sebelumnya" },
   next: { en: "Next image", id: "Gambar berikutnya" },
   goto: { en: "Go to image", id: "Ke gambar" },
+  current: { en: "current role", id: "posisi saat ini" },
+  copyEmail: { en: "Copy email address", id: "Salin alamat email" },
+  copied: { en: "Email copied to clipboard", id: "Email tersalin ke clipboard" },
+  pauseSlideshow: { en: "Pause slideshow", id: "Jeda slideshow" },
+  playSlideshow: { en: "Play slideshow", id: "Putar slideshow" },
 };

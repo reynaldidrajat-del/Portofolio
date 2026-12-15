@@ -23,6 +23,12 @@ export type IconName =
   | "briefcase"
   | "award"
   | "chevron-down"
+  | "chevron-left"
+  | "chevron-right"
+  | "copy"
+  | "check"
+  | "pause"
+  | "play"
   | "menu"
   | "close"
   | "sparkles";
@@ -158,6 +164,22 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   "chevron-down": <path d="m6 9 6 6 6-6" />,
+  "chevron-left": <path d="m15 18-6-6 6-6" />,
+  "chevron-right": <path d="m9 18 6-6-6-6" />,
+  copy: (
+    <>
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </>
+  ),
+  check: <path d="M20 6 9 17l-5-5" />,
+  pause: (
+    <>
+      <rect width="4" height="16" x="6" y="4" rx="1" />
+      <rect width="4" height="16" x="14" y="4" rx="1" />
+    </>
+  ),
+  play: <path d="m7 4 13 8-13 8z" />,
   menu: (
     <>
       <line x1="4" x2="20" y1="12" y2="12" />

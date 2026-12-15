@@ -13,7 +13,7 @@ export default function Experience() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <p className="eyebrow">{t({ en: "Experience", id: "Pengalaman" })}</p>
-          <h2 className="font-serif-d text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
+          <h2 className="font-serif-d text-4xl font-semibold tracking-tight text-balance text-zinc-900 sm:text-5xl">
             {t(ui.pathLabel)}
             <span className="text-blue-600">.</span>
           </h2>
@@ -26,7 +26,7 @@ export default function Experience() {
               <Reveal as="li" key={`${e.company}-${e.period}`} delay={i * 60}>
                 <div className="group flex items-baseline justify-between gap-4 border-b border-zinc-200 py-5 transition-colors duration-200 hover:border-zinc-900">
                   <div className="flex items-baseline gap-4">
-                    <span className="text-xs font-semibold text-zinc-300 transition-colors group-hover:text-blue-600">
+                    <span className="text-xs font-semibold tabular-nums text-zinc-500 transition-colors group-hover:text-blue-600">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div>
@@ -36,10 +36,13 @@ export default function Experience() {
                       <p className="mt-0.5 text-sm text-zinc-500">{e.role[locale]}</p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-sm font-medium text-zinc-400">
+                  <span className="shrink-0 text-sm font-medium text-zinc-500">
                     {e.period}
                     {e.current && (
-                      <span className="ml-2 inline-block h-2 w-2 animate-pulse rounded-full bg-green-500 motion-reduce:animate-none" aria-label="current" />
+                      <>
+                        <span className="ml-2 inline-block h-2 w-2 animate-pulse rounded-full bg-green-500 motion-reduce:animate-none" aria-hidden="true" />
+                        <span className="sr-only">{t(ui.current)}</span>
+                      </>
                     )}
                   </span>
                 </div>

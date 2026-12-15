@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reynaldi Drajat · Portfolio design scorecard</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{color-scheme:light;--paper:#f7f6f2;--ink:#17212b;--body:#425265;--blue:#1747b7;--line:#d2d8df;--wash:#e8eefc;--white:#fff;--strong:#0e3287}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+  a{color:var(--blue);text-underline-offset:.2em}
+  header,main{width:min(calc(100% - 2rem),72rem);margin-inline:auto}
+  header{padding-block:2.3rem 2.1rem;border-bottom:1px solid var(--line)}
+  header p,.intro{max-width:65ch;color:var(--body)}
+  h1,h2,h3,p{margin:0}
+  h1,h2,.hero-title{font-family:Georgia,serif;line-height:1.12;font-weight:normal}
+  h1{font-size:clamp(2.35rem,6vw,4.7rem);margin-block:.55rem}
+  h2{font-size:clamp(1.8rem,4vw,2.75rem);margin-bottom:.65rem}
+  h3{font-size:1.12rem;line-height:1.3}
+  section{padding-block:2.25rem;border-bottom:1px solid var(--line)}
+  .controls{display:grid;grid-template-columns:minmax(13rem,18rem) minmax(0,1fr);gap:1.2rem;margin-top:1.3rem;align-items:start}
+  .panel,.results,.site-example{border:1px solid var(--line);border-radius:1rem;background:var(--white);min-width:0}
+  .panel{padding:1rem}
+  .field{display:flex;justify-content:space-between;gap:.6rem;font-size:.92rem}
+  output{color:var(--blue);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;min-height:2rem;accent-color:var(--blue);margin:0 0 .65rem}
+  button,select{font:inherit;color:inherit;border:1px solid #8b9bae;background:var(--white);border-radius:.55rem;min-height:2.75rem;padding:.45rem .7rem}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .results{padding:1.15rem}
+  .results label{display:block;font-weight:700}
+  select{width:100%;margin:.25rem 0 .8rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem}
+  .controls-note{font-size:.86rem;color:var(--body);margin:.8rem 0 0}
+  .winner{padding:.7rem .85rem;margin:.2rem 0 .8rem;background:var(--wash);color:var(--strong);border-radius:.6rem}
+  .ranking{list-style:none;padding:0;margin:0}
+  .rank{display:grid;grid-template-columns:minmax(0,1fr) 4.3rem;gap:.2rem .7rem;padding:.65rem 0;border-top:1px solid var(--line)}
+  .rank span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+  .rank small{color:var(--body)}
+  .rank progress{width:100%;height:.48rem;accent-color:var(--blue);align-self:center}
+  .site-example{margin-top:1.2rem;padding:clamp(1rem,4vw,2rem);isolation:isolate;overflow:hidden}
+  .example-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.05rem;padding-bottom:1rem;border-bottom:1px solid var(--line);font-size:.87rem;color:var(--body)}
+  .example-nav strong{margin-right:auto;color:var(--ink)}
+  .hero-example{display:grid;grid-template-columns:1fr .9fr;gap:clamp(1rem,4vw,3rem);align-items:center;margin-block:1.65rem 2rem}
+  .hero-title{font-size:clamp(2.1rem,5vw,3.65rem);margin:.18rem 0 .45rem}
+  .hero-role{color:var(--strong);font-weight:700;margin-bottom:.35rem}
+  .example-copy{color:var(--body);max-width:36ch}
+  .example-link{display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem .75rem;margin-top:.65rem;border:1px solid var(--blue);border-radius:.45rem;font-size:.86rem;font-weight:600;color:var(--blue)}
+  .example-link.primary{background:var(--blue);color:#fff}
+  .flow{margin:0;background-color:#f0f4fe;background-image:linear-gradient(90deg,#dce6f8 1px,transparent 1px),linear-gradient(#dce6f8 1px,transparent 1px);background-size:1.3rem 1.3rem;border:1px solid #c1cce3;border-radius:.8rem;padding:clamp(.85rem,2.5vw,1.4rem)}
+  .flow ol{margin:.65rem 0;padding-left:0;list-style:none;display:grid;gap:.35rem}
+  .flow li{border:1px solid #bcc9e2;border-radius:.45rem;background:var(--white);padding:.4rem .6rem;color:var(--strong);font-size:.86rem}
+  .flow figcaption{font-size:.78rem;color:var(--body)}
+  .work-example{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:.7rem;margin:.85rem 0}
+  .work-example article{border:1px solid var(--line);border-radius:.55rem;padding:.75rem;color:var(--body);font-size:.8rem}
+  .work-example article:first-child{border-color:#9fb2da;background:#f7f9ff}
+  .work-example strong{display:block;color:var(--ink);font-size:.92rem}
+  .caption{color:var(--body);font-size:.86rem;margin-top:.75rem}
+  @media(max-width:43rem){.controls,.hero-example{grid-template-columns:1fr}.work-example{grid-template-columns:1fr}header{padding-block:1.7rem}}
+</style>
+</head>
+<body>
+<header>
+  <a href="portfolio-ui-research.md">Research notes</a>
+  <h1>Portfolio design scorecard</h1>
+  <p>Compare implementations for Reynaldi’s portfolio. The starting weights prioritize helping hiring teams understand his work quickly. The ratings are research judgments.</p>
+</header>
+<main>
+  <section aria-labelledby="ranking-title">
+    <h2 id="ranking-title">Rank the alternatives</h2>
+    <p class="intro">Pick a design decision and adjust the relative importance of each criterion. Ratings run from 1 to 5. Scores normalize against the total weight.</p>
+    <div class="controls">
+      <div class="panel">
+        <div id="weights"></div>
+        <button id="reset" type="button">Reset weights</button>
+        <p class="controls-note">Ties favor usability, then goal fit, then mobile performance.</p>
+      </div>
+      <div class="results">
+        <label for="decision">Design decision</label>
+        <select id="decision"></select>
+        <p class="winner" id="winner" aria-live="polite"></p>
+        <ol class="ranking" id="ranking"></ol>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="wireframe-title">
+    <h2 id="wireframe-title">Recommended homepage wireframe</h2>
+    <p class="intro">A split opening leads with a fixed professional role and one labeled project artifact. The work index presents three cases and makes the rest easy to find.</p>
+    <div class="site-example">
+      <div class="example-nav"><strong>Reynaldi Drajat</strong><span>Work</span><span>About</span><span>Experience</span><span>Contact</span><span>EN / ID</span></div>
+      <div class="hero-example">
+        <div>
+          <p class="hero-title">Reynaldi Drajat</p>
+          <p class="hero-role">Business &amp; Systems Analyst</p>
+          <p class="example-copy">I turn business requirements into enterprise systems, from process mapping to rollout.</p>
+          <div class="actions"><span class="example-link primary">View selected work</span><span class="example-link">Download CV</span></div>
+        </div>
+        <figure class="flow">
+          <h3>KPI reviews in HRIS</h3>
+          <ol>
+            <li>Set performance targets</li>
+            <li>Review progress</li>
+            <li>Report in HRIS</li>
+          </ol>
+          <figcaption>Illustrative project workflow</figcaption>
+        </figure>
+      </div>
+      <h3>Selected work</h3>
+      <div class="work-example">
+        <article><strong>E-KPI &amp; HRIS</strong>Data model and review workflow</article>
+        <article><strong>Learning Management System</strong>Requirements through rollout</article>
+        <article><strong>Workforce Attendance</strong>Workshops, BRD and UAT</article>
+      </div>
+      <p class="caption">All projects → About → Experience → Contact</p>
+    </div>
+    <p class="caption">Illustrates layout and priority. The live portfolio remains separate.</p>
+  </section>
+</main>
+<script>
+  const decisions = [["Hero",["Split role + one labeled project artifact",5,5,5,4,4],["Centered headline with a single media panel",4,5,5,3,5],["Cinematic full-bleed video",3,3,2,5,2],["Auto-advancing multi-image stage",3,3,2,3,4]],["Selected-work index",["One featured card + two compact cards in a linear mobile layout",5,5,5,4,4],["Three equally sized editorial cards",5,5,5,3,5],["Alternating full-width project rows",4,4,5,4,4],["Sticky scroll card deck",4,3,3,5,2],["Auto-rotating project gallery",3,2,2,4,3]],["Project media",["Captioned workflow diagram + one annotated frame",5,5,5,5,3],["Manual before/after panels with text captions",5,4,4,4,3],["Inline thumbnail gallery with previous/next controls",4,5,4,3,4],["Drag-to-compare image slider",4,3,4,4,3],["WebGL image tunnel or 3D room",2,2,1,5,1]],["Headline and section motion",["Static role + one-shot optional accent reveal",5,5,5,4,5],["Fully static copy and sections",5,5,5,2,5],["Typewriter on secondary text only",3,3,4,4,4],["Looping rotating role titles",3,3,4,3,4],["Scramble, particle dissolve or 3D letters",2,2,2,5,2]],["Background",["Static faint process grid or fine contour lines",5,5,5,4,5],["Plain paper with a soft static radial tint",4,5,5,3,5],["One finite line ripple on a project accent",4,4,4,4,3],["Pointer-tracking shader, looping footage or WebGL",2,2,1,5,1]],["Navigation",["Sticky section bar + mobile disclosure + locale",5,5,5,3,4],["Compact editorial menu with section numbers",3,4,5,4,4],["Floating icon dock or spatial navigation",3,3,3,4,2]],["CTA style",["Solid primary + quiet outlined secondary",5,5,5,3,5],["Subtle border sweep on optional tertiary link",4,4,5,4,4],["Liquid glass primary CTA",3,3,3,5,3],["Magnetic or neon CTA",2,2,3,4,3]],["Typography",["Fraunces + Inter, local portfolio baseline",5,5,5,4,5],["Cormorant headings + Inter UI",4,4,4,5,3],["Montagu Slab headings + Inter UI",4,4,4,4,3],["Chivo-only technical system",4,5,4,3,4],["Playfair Display headings + Inter UI",4,4,4,3,3]]];
+  const criteria = ['Goal fit', 'Usability and accessibility', 'Mobile and performance', 'Distinctiveness', 'Ease and maintenance'];
+  const initialWeights = [30, 25, 20, 15, 10];
+  const letterCodes = ['F', 'U', 'P', 'D', 'E'];
+  const weightsContainer = document.getElementById('weights');
+  const selection = document.getElementById('decision');
+  const ranking = document.getElementById('ranking');
+  const winner = document.getElementById('winner');
+  const inputs = criteria.map((criterion, index) => {
+    const group = document.createElement('div');
+    const header = document.createElement('div');
+    header.className = 'field';
+    const label = document.createElement('label');
+    label.htmlFor = 'criterion-' + index;
+    label.textContent = criterion;
+    const value = document.createElement('output');
+    value.htmlFor = label.htmlFor;
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.id = label.htmlFor;
+    input.min = 0;
+    input.max = 100;
+    input.value = initialWeights[index];
+    header.append(label, value);
+    group.append(header, input);
+    weightsContainer.append(group);
+    return { input, value };
+  });
+  decisions.forEach(([name], index) => selection.add(new Option(name, index)));
+  function renderRanking() {
+    const weights = inputs.map(({input, value}) => {
+      value.textContent = input.value;
+      return Number(input.value);
+    });
+    const totalWeight = weights.reduce((total, weight) => total + weight, 0);
+    const [, ...options] = decisions[Number(selection.value)];
+    ranking.replaceChildren();
+    if (!totalWeight) {
+      winner.textContent = 'Set at least one weight above zero to rank the alternatives.';
+      return;
+    }
+    const ranked = options.map(([name, ...ratings]) => ({
+      name,
+      ratings,
+      score: 20 * ratings.reduce((total, rating, index) => total + rating * weights[index], 0) / totalWeight,
+    })).sort((a, b) => b.score - a.score || b.ratings[1] - a.ratings[1] || b.ratings[0] - a.ratings[0] || b.ratings[2] - a.ratings[2]);
+    const formatter = new Intl.NumberFormat('en', {maximumFractionDigits:1});
+    winner.textContent = 'Highest score · ' + ranked[0].name + ' (' + formatter.format(ranked[0].score) + '/100)';
+    for (const {name, score, ratings} of ranked) {
+      const row = document.createElement('li');
+      row.className = 'rank';
+      const title = document.createElement('span');
+      title.textContent = name;
+      const value = document.createElement('span');
+      value.textContent = formatter.format(score) + '/100';
+      const details = document.createElement('small');
+      details.textContent = ratings.map((rating, index) => letterCodes[index] + ' ' + rating).join(' · ');
+      details.title = criteria.map((criterion, index) => criterion + ' ' + ratings[index] + '/5').join(', ');
+      const bar = document.createElement('progress');
+      bar.max = 100;
+      bar.value = score;
+      bar.setAttribute('aria-hidden', 'true');
+      row.append(title, value, details, bar);
+      ranking.append(row);
+    }
+  }
+  for (const {input} of inputs) input.addEventListener('input', renderRanking);
+  selection.addEventListener('change', renderRanking);
+  document.getElementById('reset').addEventListener('click', () => {
+    inputs.forEach(({input}, index) => { input.value = initialWeights[index]; });
+    renderRanking();
+  });
+  renderRanking();
+</script>
+</body>
+</html>
